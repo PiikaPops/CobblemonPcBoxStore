@@ -1,0 +1,27 @@
+{
+    "schemaVersion": 1,
+    "id": "pcsorter",
+    "version": "${version}",
+    "name": "PCSorter",
+    "description": "A Minecraft Fabric mod for sorting and organizing PC storage",
+    "authors": ["PCSorter Dev"],
+    "license": "MIT",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            {
+                "adapter": "kotlin",
+                "value": "com.pcsorter.PCSorter"
+            }
+        ]
+    },
+    "mixins": [
+        "pcsorter.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.16.0",
+        "fabric-api": ">=0.100.0",
+        "fabric-language-kotlin": ">=1.10.0",
+        "minecraft": "~1.21.1"
+    }
+}
