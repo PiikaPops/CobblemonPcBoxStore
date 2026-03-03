@@ -13,7 +13,6 @@ object PCSorter : ClientModInitializer {
 
     override fun onInitializeClient() {
         LOGGER.info("PCSorter initializing...")
-
-        LOGGER.info("PCSorter initialized!")
+        LOGGER.info("PCSorter initialized! Sort your Cobblemon PC visually with search & filters.")
     }
 }

@@ -3,7 +3,16 @@
     "minVersion": "0.8",
     "package": "com.pcsorter.mixin",
     "compatibilityLevel": "JAVA_21",
-    "client": [],
+    "client": [
+        "PCGUIMixin",
+        "PCGUICloseMixin",
+        "PCGUIAccessor",
+        "StorageWidgetMixin",
+        "StorageWidgetAccessor",
+        "StorageWidgetBoxAccessor",
+        "ClientBoxAccessor",
+        "ScreenAccessor"
+    ],
     "injectors": {
         "defaultRequire": 1
     }
