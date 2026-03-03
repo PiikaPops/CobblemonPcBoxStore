@@ -25,14 +25,16 @@ object PCSortManager {
         private set
 
     private var sourcePC: ClientPC? = null
+    private var hasModifiedSlots = false
 
     fun captureCurrentOrder(pc: ClientPC) {
         sourcePC = pc
+        hasModifiedSlots = false
         val order = mutableMapOf<Int, List<Pokemon?>>()
         for (i in pc.boxes.indices) {
             val box = pc.boxes[i]
             val slots = (box as ClientBoxAccessor).slots
-            order[i] = ArrayList(slots) // deep copy of the list
+            order[i] = ArrayList(slots)
         }
         baseOrder = order
     }
@@ -108,8 +110,9 @@ object PCSortManager {
         applySortedOrder(pc)
     }
 
-    fun applySortedOrder(pc: ClientPC) {
+    private fun applySortedOrder(pc: ClientPC) {
         if (!isActive) return
+        hasModifiedSlots = true
         for (i in pc.boxes.indices) {
             val box = pc.boxes[i]
             val slots = (box as ClientBoxAccessor).slots as MutableList<Pokemon?>
@@ -137,7 +140,7 @@ object PCSortManager {
 
     fun reset() {
         val pc = sourcePC
-        if (pc != null && baseOrder.isNotEmpty()) {
+        if (pc != null && baseOrder.isNotEmpty() && hasModifiedSlots) {
             restoreOrder(pc)
         }
         activeCriteria = null
